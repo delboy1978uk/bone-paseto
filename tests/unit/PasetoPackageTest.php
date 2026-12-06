@@ -4,6 +4,7 @@ namespace Bone\Test\Paseto;
 
 use Barnacle\Container;
 use Barnacle\Exception\NotFoundException;
+use Bone\Paseto\Command\KeyCommand;
 use Bone\Paseto\PasetoPackage;
 use Bone\Paseto\PasetoService;
 use Codeception\Test\Unit;
@@ -27,5 +28,15 @@ class PasetoPackageTest extends Unit
         $package = new PasetoPackage();
         $package->addToContainer($c);
         $this->assertInstanceOf(PasetoService::class, $c->get(PasetoService::class));
+    }
+
+    public function testPackageRegistersCommand()
+    {
+        $c = new Container();
+        $package = new PasetoPackage();
+        $commands = $package->registerConsoleCommands($c);
+        $this->assertIsArray($commands);
+        $this->assertCount(1, $commands);
+        $this->assertInstanceOf(KeyCommand::class, $commands[0]);
     }
 }

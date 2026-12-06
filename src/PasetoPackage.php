@@ -5,12 +5,12 @@ namespace Bone\Paseto;
 use Barnacle\Container;
 use Barnacle\Exception\NotFoundException;
 use Barnacle\RegistrationInterface;
-use Bone\Console\Command;
+use Bone\Console\CommandRegistrationInterface;
 use Bone\Contracts\Container\DefaultSettingsProviderInterface;
+use Bone\Paseto\Command\KeyCommand;
 use ParagonIE\Paseto\Keys\SymmetricKey;
-use Symfony\Component\Console\Style\SymfonyStyle;
 
-class PasetoPackage implements RegistrationInterface, DefaultSettingsProviderInterface
+class PasetoPackage implements RegistrationInterface, DefaultSettingsProviderInterface, CommandRegistrationInterface
 {
     public function addToContainer(Container $c): void
     {
@@ -32,5 +32,10 @@ class PasetoPackage implements RegistrationInterface, DefaultSettingsProviderInt
     public function getSettingsFileName(): string
     {
         return __DIR__ . '/../data/config/bone-paseto.php';
+    }
+
+    public function registerConsoleCommands(Container $c): array
+    {
+        return [new KeyCommand()];
     }
 }
