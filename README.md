@@ -23,16 +23,17 @@ return [
     // ...
 ];
 ```
-and add a `config/` folder setting for `bone-paseto` with a 32 character sharedKey
+and add a `config/` folder setting for `bone-paseto` with a `sharedKey` of exactly 32 bytes, generated with `vendor/bin/bone paseto:key` (below)
 ```php
 <?php
 
 return [
     'bone-paseto' => [
-        'sharedKey' => 'generated-key',
+        'sharedKey' => $_ENV['PASETO_SHARED_KEY'] ?? null, // or paste the generated key; never reuse one from an example
     ],
 ];
 ```
+The default settings ship the placeholder `change-me`, which is not a usable key. If the key is missing, empty, still the placeholder or not exactly 32 bytes, the package throws an `InvalidArgumentException` saying which, with the length it found (never the key itself).
 ## Generating the shared key
 Run:
 ```

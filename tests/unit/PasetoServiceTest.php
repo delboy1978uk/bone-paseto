@@ -15,7 +15,7 @@ class PasetoServiceTest extends Unit
     {
         $c = new Container();
         $c['bone-paseto'] = [
-            'sharedKey' => 'tH1rtYtw0Ch4r4ct3rPasswordBlahXx',
+            'sharedKey' => 'unit-test-key-not-for-production',
         ];
         $package = new PasetoPackage();
         $package->addToContainer($c);
