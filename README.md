@@ -40,6 +40,8 @@ Run:
 vendor/bin/bone paseto:key
 ```
 This prints a random 32-character key. Use the output as your `sharedKey` in `config/bone-paseto.php`.
+
+When the package is installed with Bone's post-install command (`vendor/bin/bone packages:post-install Bone\\Paseto\\PasetoPackage`), it writes a freshly generated key into `config/bone-paseto.php` in place of the `change-me` placeholder. It never replaces a key that is already set (that would invalidate every token), and leaves a key read from the environment (`$_ENV[…]`, `getenv(…)`) alone, printing how to generate one instead.
 ## usage
 In your package class, you can call the  service from the container and pass it into your controller or other classes.
 ```php
