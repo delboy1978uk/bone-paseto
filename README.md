@@ -29,10 +29,16 @@ and add a `config/` folder setting for `bone-paseto` with a 32 character sharedK
 
 return [
     'bone-paseto' => [
-        'sharedKey' => 'tH1rtYtw0Ch4r4ct3rPasswordBlahXx',
+        'sharedKey' => 'generated-key',
     ],
 ];
 ```
+## Generating the shared key
+Run:
+```
+vendor/bin/bone paseto:key
+```
+This prints a random 32-character key. Use the output as your `sharedKey` in `config/bone-paseto.php`.
 ## usage
 In your package class, you can call the  service from the container and pass it into your controller or other classes.
 ```php
